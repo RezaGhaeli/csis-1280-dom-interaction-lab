@@ -1,0 +1,35 @@
+/* Realistic student mistakes: verify_lab.js applies each to the proper code and checks that it loses points. */
+const swapJs = (from, to) => f => ({ ...f, js: f.js.replace(from, to) });
+const MISTAKES = {
+  1: [['count typed by hand', swapJs('textContent = menu.children.length;', 'textContent = 5;')],
+      ['whole card text instead of the name', swapJs('today.nextElementSibling.firstElementChild.textContent', 'today.nextElementSibling.textContent')],
+      ['nextElementSibling for "before"', swapJs('today.previousElementSibling.classList.add("before");', 'today.nextElementSibling.classList.add("before");')]],
+  2: [['parentElement instead of closest', swapJs('return button.closest(".card");', 'return button.parentElement;')],
+      ['old picked card not cleared', swapJs('  if (old) {\n    old.classList.remove("picked");\n  }\n', '')],
+      ['document instead of the card', swapJs('const price = card.querySelector(".price").textContent;', 'const price = document.querySelector(".price").textContent;')]],
+  3: [['count typed by hand', swapJs('${saleCount} of ${beans.length}', '3 of 6')],
+      ['dataset compared to true', swapJs('bean.dataset.sale === "yes"', 'bean.dataset.sale === true')],
+      ['tag on the first bean only', swapJs('bean.querySelector(".tag").textContent', 'document.querySelector(".tag").textContent')]],
+  4: [['add instead of toggle', swapJs('box.classList.toggle("open");', 'box.classList.add("open");')],
+      ['toggle on the button, not the box', swapJs('box.classList.toggle("open");', 'button.classList.toggle("open");')],
+      ['theme text never changes back', swapJs('    themeButton.textContent = "Dark mode";\n', '')]],
+  5: [['tabs not cleared', swapJs('  for (const tab of tabs) {\n    tab.classList.remove("active");\n  }\n', '')],
+      ['panels not cleared', swapJs('  for (const panel of panels) {\n    panel.classList.remove("active");\n  }\n', '')],
+      ['typed panel id', swapJs('document.getElementById(clicked.dataset.panel)', 'document.getElementById("dark")')]],
+  6: [['no toFixed', swapJs('${pastry.price.toFixed(2)}', '${pastry.price}')],
+      ['case not emptied', swapJs('  caseSection.innerHTML = "";\n', '')],
+      ['count typed by hand', swapJs('`${pastries.length} pastries today`', '"5 pastries today"')]],
+  7: [['a listener on each button', swapJs('orderList.addEventListener("click", handleListClick);', 'for (const b of document.querySelectorAll(".order button")) {\n  b.addEventListener("click", handleListClick);\n}')],
+      ['forgot Number()', swapJs('qty.textContent = Number(qty.textContent) + 1;', 'qty.textContent = qty.textContent + 1;')],
+      ['removes the button, not the line', swapJs('    line.remove();', '    event.target.remove();')]],
+  8: [['favourite only as a class', swapJs('    bean.favourite = !bean.favourite;\n', '')],
+      ['filter buttons not cleared', swapJs('  for (const button of roastButtons) {\n    button.classList.remove("active");\n  }\n', '')],
+      ['no "all" case', swapJs('currentRoast === "all" || bean.roast === currentRoast', 'bean.roast === currentRoast')]],
+  9: [['slice end is perPage', swapJs('reviews.slice(start, start + perPage)', 'reviews.slice(start, perPage)')],
+      ['Math.floor instead of ceil', swapJs('Math.ceil(reviews.length / perPage)', 'Math.floor(reviews.length / perPage)')],
+      ['3 typed instead of perPage', swapJs('Math.ceil(reviews.length / perPage)', 'Math.ceil(reviews.length / 3)')]],
+  10: [['filter keeps the page', swapJs('  page = 1;\n  showShop();', '  showShop();')],
+       ['pages counted from all products', swapJs('Math.ceil(visible.length / perPage)', 'Math.ceil(products.length / perPage)')],
+       ['hearts wired only once', swapJs('shop.addEventListener("click", handleShopClick);', 'for (const h of document.querySelectorAll(".heart")) {\n  h.addEventListener("click", handleShopClick);\n}')]]
+};
+if (typeof module !== 'undefined') module.exports = MISTAKES;
